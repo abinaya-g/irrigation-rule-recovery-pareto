@@ -20,7 +20,7 @@ Everything runs on a **CPU only** (Kaggle CPU session, Google Colab, or a laptop
 | `scripts/make_fig_case.py` | Draws Figure 14 |
 | `scripts/results.py` | Helper that loads all result files |
 | `outputs/tables/` | Every result table as CSV, including per-fold, per-scenario and per-run results |
-| `outputs/figures/` | Every figure of the manuscript (PNG, 300 dpi) |
+| `outputs/figures/` | Result figures of the manuscript (PNG); the exploratory Figures 2–5 are not included |
 | `outputs/json/` | Summaries, selected hyperparameters, confusion matrices and software versions |
 | `outputs/Supplementary_Tables_S1-S13.xlsx` | Supplementary Tables S1–S13 |
 
