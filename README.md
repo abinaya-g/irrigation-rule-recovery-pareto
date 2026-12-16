@@ -56,7 +56,7 @@ OUTDIR=outputs python scripts/make_fig_framework.py
 
 ### Which results the manuscript reports
 
-For §4.3 (hold-out identification), §4.6 (calibration plot and Table 13), §4.11, §4.12 and §4.14 (Tables 17–19, Figures 9 and 14–16), the manuscript uses the outputs of `pareto_rule_analysis.py`: the `R1`–`R7` files in `outputs/tables/` and `outputs/json/`. They supersede the `M1`–`M7` optimization files and the corresponding sheets of the supplementary workbook (S8c, S9, S10, S10b, S11), which use the earlier hypervolume normalization and do not treat saturation of the risk index.
+For §4.3 (hold-out identification), §4.6 (calibration plot and Table 13), §4.11, §4.12 and §4.14 (Tables 17–19, Figures 9 and 14–16), the manuscript uses the outputs of `pareto_rule_analysis.py`: the `R1`–`R7` files in `outputs/tables/` and `outputs/json/`. They supersede the `M1`–`M7` optimization files, which use the earlier hypervolume normalization and do not treat saturation of the risk index. The supplementary workbook is built from the current results (`python pareto_rule_analysis.py`, then `python scripts/make_figs.py`).
 
 Runtime on a 12-core CPU is about 2.5 h for the complete pipeline, most of it hyperparameter tuning. Set the environment variable `NJOBS` to control parallelism; `--trials` sets the number of Optuna trials per model (default 30).
 

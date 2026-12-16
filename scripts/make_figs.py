@@ -10,6 +10,23 @@ plt.rcParams.update({"savefig.dpi": 300, "font.size": 10, "axes.spines.top": Fal
 FD = os.path.join(OUT, "figures")
 
 
+def sheet_order(name):
+    tag = name.split("_")[0][1:]
+    digits = "".join(c for c in tag if c.isdigit())
+    return int(digits), tag[len(digits):]
+
+
+def scenario_results(T):
+    """Per-scenario Pareto results, with the unchanged soil-water and energy inputs of each scenario."""
+    inputs = ["scenario", "TAW_mm", "RAW_mm", "Dr0_mm", "Ea", "H_total_m", "window_lo", "window_hi"]
+    return T("R3_scenario_results.csv").merge(T("M1_scenario_results_exact.csv")[inputs], on="scenario", how="left", validate="1:1")
+
+
+def rule_holdout():
+    r = json.load(open(os.path.join(OUT, "json", "R1_rule_holdout.json")))
+    return pd.DataFrame([(k, json.dumps(v)) for k, v in r.items()], columns=["item", "value"])
+
+
 def main():
     R = load(); b = R["boot"]; sel = R["sel"]
     fig, ax = plt.subplots(1, 2, figsize=(11, 3.9))
@@ -49,10 +66,14 @@ def main():
               "S7b_repeated_cv_scores": T("C7_repeated_cv_5x10_fold_scores.csv"), "S7c_pairwise_tests": T("C8_pairwise_tests_holm.csv"),
               "S7e_partition_stability": T("C10_partition_stability.csv"),
               "S8_scenarios": T("M0_scenarios_150.csv"), "S8b_representativeness": T("M0_scenario_representativeness.csv"),
-              "S8c_scenario_results": T("M1_scenario_results_exact.csv"), "S9_bounds": T("M5_bounds_sensitivity.csv"),
-              "S10_moea_runs": T("M2_moea_runs_all_seeds.csv"), "S10b_moea_tests": T("M4_moea_tests_holm.csv"),
-              "S11_joint_sensitivity": T("M7_joint_sensitivity_indices.csv"), "S12_common_protocol_bench": T("M8_common_protocol_benchmark.csv"),
+              "S8c_scenario_results": scenario_results(T), "S9_bounds": T("R3_bounds_sensitivity.csv"),
+              "S10_moea_runs": T("R4_moea_runs.csv"), "S10b_moea_tests": T("R4_moea_tests.csv"),
+              "S11_joint_sensitivity": T("R5_sensitivity.csv"), "S12_common_protocol_bench": T("M8_common_protocol_benchmark.csv"),
               "S13_hyperparameters": pd.DataFrame([{"model": m, **{k: str(v) for k, v in p.items()}} for m, p in R["bp"]["best_params"].items()])}
+    added = {"S3c_rule_holdout": rule_holdout(), "S5d_reliability_bins": T("R2_reliability_bins.csv"),
+             "S8d_class_by_prediction": T("R3_table_class_by_prediction.csv"), "S10c_moea_set_sizes": T("R4_moea_set_sizes.csv"),
+             "S10d_saturated_front_runs": T("R7_disconnected_front_runs.csv")}
+    sheets = dict(sorted({**sheets, **added}.items(), key=lambda kv: sheet_order(kv[0])))
     dest = os.path.join(OUT, "Supplementary_Tables_S1-S13.xlsx")
     with pd.ExcelWriter(dest) as w:
         for k, d in sheets.items():
