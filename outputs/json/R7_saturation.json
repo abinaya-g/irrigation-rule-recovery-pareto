@@ -1,0 +1,36 @@
+{
+  "pool": 7489,
+  "n_clip_binds": 27,
+  "n_point_plus_segment": 27,
+  "n_single_point_due_to_clip": 0,
+  "crops_affected": {
+    "Maize": 27
+  },
+  "max_soil_moisture_affected": 13.33,
+  "example": {
+    "sm": 8.0,
+    "taw": 188.99999999999997,
+    "raw": 103.94999999999999,
+    "dr0": 173.88,
+    "d_sat": 22.050000000000033,
+    "d_star": 116.55000000000001,
+    "d_drain": 289.8,
+    "R5": 1.0,
+    "R_sat": 1.0,
+    "R_end": 0.38677248677248693
+  },
+  "benchmark": {
+    "hv_ratio": {
+      "MOPSO-CD": 0.9943932791120291,
+      "NSGA-II": 0.9769543136461462
+    },
+    "igd": {
+      "MOPSO-CD": 0.002782276749353006,
+      "NSGA-II": 0.011408508380959128
+    },
+    "has_lower_point": {
+      "MOPSO-CD": 1.0,
+      "NSGA-II": 1.0
+    }
+  }
+}

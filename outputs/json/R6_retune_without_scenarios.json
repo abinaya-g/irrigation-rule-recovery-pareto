@@ -1,0 +1,16 @@
+{
+  "scenarios_in_train_val": 124,
+  "scenarios_in_test": 26,
+  "n_tuning": 8376,
+  "best_params": {
+    "iterations": 566,
+    "depth": 3,
+    "learning_rate": 0.04876297667453891,
+    "l2_leaf_reg": 4.041291881614193,
+    "cw": "balanced"
+  },
+  "cv_macro_f1": 0.995581457164959,
+  "test_macro_f1": 0.9920388786176318,
+  "scenario_predictions_changed": 1,
+  "scenario_accuracy": 0.9933333333333333
+}

@@ -12,9 +12,12 @@ Everything runs on a **CPU only** (Kaggle CPU session, Google Colab, or a laptop
 | Path | Description |
 |---|---|
 | `irrigation_analysis.py` | Full pipeline: dataset audit and rule recovery, classification, explainability, derived layer and optimization |
+| `pareto_rule_analysis.py` | Rule identification with a hold-out, calibration including CatBoost, Pareto analysis with saturation of the risk index, optimizer benchmark, joint uncertainty and tuning-exclusion check |
 | `Irrigation_Analysis_Kaggle_CPU.ipynb` | The same code as a notebook, organized stage by stage, for Kaggle/Colab |
 | `scripts/make_figs.py` | Builds the model-comparison, confusion-matrix and global SHAP figures plus the supplementary workbook from `outputs/` |
 | `scripts/make_fig1.py` | Draws the framework diagram (Figure 1) |
+| `scripts/make_fig_framework.py` | Draws Figure 1 as it appears in the manuscript |
+| `scripts/make_fig_case.py` | Draws Figure 14 |
 | `scripts/results.py` | Helper that loads all result files |
 | `outputs/tables/` | Every result table as CSV, including per-fold, per-scenario and per-run results |
 | `outputs/figures/` | Every figure of the manuscript (PNG, 300 dpi) |
@@ -37,17 +40,23 @@ The dataset is not redistributed here. To obtain it:
 pip install -r requirements.txt
 python irrigation_analysis.py --stage all          # audit, clf, explain, moo, orig
 python irrigation_analysis.py --stage audit        # or run a single stage
-python scripts/make_fig1.py
 python scripts/make_figs.py
+python pareto_rule_analysis.py                    # stages: rule, calib, moo, sat, retune
+python scripts/make_fig_case.py
+OUTDIR=outputs python scripts/make_fig_framework.py
 ```
 
 | Stage | What it produces | Manuscript |
 |---|---|---|
 | `audit` | Marginal-distribution audit, univariate tests with Holm/BH correction, exact label-rule recovery, shallow-tree rule recovery | §4.1–4.3, Tables 7–8, Figure 6 |
-| `clf` | Library-default and equal-budget Optuna tuning of nine classifiers, cross-validation-only model selection, single test evaluation with bootstrap CIs, per-class metrics, QWK, calibration, 5 × 10 repeated CV, corrected resampled t-test and Wilcoxon tests with Holm correction, partition stability | §4.4–4.7, §4.10, Tables 9–12, 15, Figures 7–9 |
-| `explain` | Exact TreeSHAP, beeswarm and partial-dependence plots, gain, permutation and drop-column importance, non-nested feature configurations | §4.8–4.9, Tables 13–14, Figures 10–13 |
-| `moo` | FAO-56/FAO-33 derived layer, exact Pareto sets for 150 scenarios, classifier-coupling test, bounds sensitivity, NSGA-II vs MOPSO-CD benchmark (10 seeds, 2,400 evaluations), joint Monte-Carlo uncertainty | §4.11–4.14, Tables 16–18, Figures 14–16 |
+| `clf` | Library-default and equal-budget Optuna tuning of nine classifiers, cross-validation-only model selection, single test evaluation with bootstrap CIs, per-class metrics, QWK, calibration, 5 × 10 repeated CV, corrected resampled t-test and Wilcoxon tests with Holm correction, partition stability | §4.4–4.7, §4.10, Tables 9–12, 16, Figures 7–9 |
+| `explain` | Exact TreeSHAP, beeswarm and partial-dependence plots, gain, permutation and drop-column importance, non-nested feature configurations | §4.8–4.9, Tables 14–15, Figures 10–13 |
+| `moo` | FAO-56/FAO-33 derived layer, exact Pareto sets for 150 scenarios, classifier-coupling test, bounds sensitivity, NSGA-II vs MOPSO-CD benchmark (10 seeds, 2,400 evaluations), joint Monte-Carlo uncertainty | superseded by `pareto_rule_analysis.py` |
 | `orig` | Benchmark under a common alternative protocol (three unnormalized objectives, union reference set) | §4.12 |
+
+### Which results the manuscript reports
+
+For §4.3 (hold-out identification), §4.6 (calibration plot and Table 13), §4.11, §4.12 and §4.14 (Tables 17–19, Figures 9 and 14–16), the manuscript uses the outputs of `pareto_rule_analysis.py`: the `R1`–`R7` files in `outputs/tables/` and `outputs/json/`. They supersede the `M1`–`M7` optimization files and the corresponding sheets of the supplementary workbook (S8c, S9, S10, S10b, S11), which use the earlier hypervolume normalization and do not treat saturation of the risk index.
 
 Runtime on a 12-core CPU is about 2.5 h for the complete pipeline, most of it hyperparameter tuning. Set the environment variable `NJOBS` to control parallelism; `--trials` sets the number of Optuna trials per model (default 30).
 

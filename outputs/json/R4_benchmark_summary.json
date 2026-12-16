@@ -1,0 +1,15 @@
+{
+  "n_scenarios": 88,
+  "n_seeds": 10,
+  "runs_per_optimizer": 880,
+  "wallclock_s": 935.0488514900208,
+  "max_hv_ratio": 0.9955212032590549,
+  "min_front_length_mm": 0.7203999999999837,
+  "cpu_count": 12,
+  "lower_point_recovery": {},
+  "runtime_median": {
+    "MOPSO-CD": 9.085051894187927,
+    "NSGA-II": 2.101938009262085
+  },
+  "exact_enumeration_total_s": 0.9841933250427246
+}

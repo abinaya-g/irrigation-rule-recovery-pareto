@@ -1,0 +1,5 @@
+setting,algorithm,median,mean,min,max
+as returned,MOPSO-CD,200.0,197.3034090909091,149,200
+as returned,NSGA-II,40.0,40.0,40,40
+equal size,MOPSO-CD,40.0,40.0,40,40
+equal size,NSGA-II,40.0,40.0,40,40
